@@ -18,6 +18,7 @@ authors:
   orcid: "https://orcid.org/0000-0002-3479-9143"
 title: "CrackMNIST - Annotated Digital Image Correlation Displacement Fields from Fatigue Crack Growth Experiments"
 version: 2.1.0
+doi: "10.5281/zenodo.25011840"
 identifiers:
 - type: doi
   value: "10.5281/zenodo.15013127"

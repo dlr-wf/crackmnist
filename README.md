@@ -1,5 +1,5 @@
 # CrackMNIST - Annotated Digital Image Correlation Displacement Fields from Fatigue Crack Growth Experiments
-[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15013127.svg)](https://doi.org/10.5281/zenodo.15013127)
+[![Dataset v2.1.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011840.svg)](https://doi.org/10.5281/zenodo.25011840)
 [![Software DOI](https://zenodo.org/badge/947320360.svg)](https://doi.org/10.5281/zenodo.15013922)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -150,11 +150,11 @@ The package can be installed via pip:
 ```bash
 pip install crackmnist
 ```
-The v2.1.0 loader uses `~/.crackmnist/2.1.0/` by default. Automatic downloads
-will be enabled once the version-specific Zenodo record is public. To use the
-release files locally, place `experiments_metadata.json` and the desired
-`crackmnist_<pixels>_<size>.h5` in that directory or pass their directory as
-`download_path`. The loader checks the file contents against the release checksums.
+The v2.1.0 loader uses `~/.crackmnist/2.1.0/` by default and will download the
+files automatically once the [Zenodo record](https://doi.org/10.5281/zenodo.25011840)
+is public. To use the release files locally, place `experiments_metadata.json`
+and the desired `crackmnist_<pixels>_<size>.h5` in that directory or pass their
+directory as `download_path`. The loader checks those files against the release checksums.
 
 ### Getting started
 The datasets can be loaded using the implemented class CrackMNIST as follows
@@ -201,7 +201,8 @@ for sharing his independent analysis of the vertical displacement sign in
 reflected samples and the crack-tip mask alignment in CrackMNIST v2.0.0.
 
 ## Citation
-For the dataset, cite the DOI of the [specific version used](https://doi.org/10.5281/zenodo.15013127).
+For this dataset release, cite the [v2.1.0 DOI](https://doi.org/10.5281/zenodo.25011840).
+For other releases, use the DOI listed for the [version used](https://doi.org/10.5281/zenodo.15013127).
 For the experimental and annotation methods, cite the [Scientific Data
 article](https://doi.org/10.1038/s41597-026-07722-1). Cite the Python package as follows.
 

@@ -104,14 +104,6 @@ class CrackMNIST(Dataset):
                 )
             return
 
-        if info.ZENODO_RECORD_ID is None:
-            raise RuntimeError(
-                f"Automatic downloads for CrackMNIST {DATASET_VERSION} are pending the Zenodo release. "
-                f"Place the {DATASET_VERSION} file {filename} in {path.parent} "
-                f"or set download_path to the directory containing it. "
-                f"Dataset versions are listed at https://doi.org/{info.ZENODO_DOI}."
-            )
-
         url = f"https://zenodo.org/records/{info.ZENODO_RECORD_ID}/files/{filename}?download=1"
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -120,8 +112,9 @@ class CrackMNIST(Dataset):
                 os.replace(Path(temp_dir) / filename, path)
         except (OSError, RuntimeError) as e:
             raise RuntimeError(
-                f"Could not download {filename}. Download {url} manually and place it in {path.parent}. "
-                f"Expected MD5: {md5}."
+                f"Could not download {filename} from {url}. "
+                f"Place a local copy of the CrackMNIST {DATASET_VERSION} file in {path.parent} "
+                f"or set download_path to the directory containing it. Expected MD5: {md5}."
             ) from e
 
     def __len__(self):

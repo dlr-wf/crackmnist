@@ -3,9 +3,7 @@ import os
 __version__ = "2.1.0"
 
 DATASET_VERSION = "2.1.0"
-ZENODO_DOI = "10.5281/zenodo.15013127"  # DOI for all dataset versions
-# Set this to the version-specific Zenodo record ID once the files are public.
-ZENODO_RECORD_ID = None
+ZENODO_RECORD_ID = "25011840"
 
 
 def get_default_root():
