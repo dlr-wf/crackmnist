@@ -181,24 +181,24 @@ dataset structure, displacement fields, crack-tip masks and fracture parameters.
 ## Contributors
 
 Code implementation and data annotation by:
-- Erik Schultheis
-- Ferdinand Dömling
-- David Melching
+- Erik Schultheis ([ORCID 0009-0007-4728-7124](https://orcid.org/0009-0007-4728-7124))
+- Ferdinand Dömling ([ORCID 0009-0000-9263-1421](https://orcid.org/0009-0000-9263-1421))
+- David Melching ([ORCID 0000-0001-5111-6511](https://orcid.org/0000-0001-5111-6511))
 
 Experiment conduction and DIC data acquisition by:
-- Florian Paysan
-- Ferdinand Dömling
+- Florian Paysan ([ORCID 0000-0001-5575-1002](https://orcid.org/0000-0001-5575-1002))
+- Ferdinand Dömling ([ORCID 0009-0000-9263-1421](https://orcid.org/0009-0000-9263-1421))
 - Eric Dietrich
 
 Supervision and conceptualization by:
-- [David Melching](mailto:David.Melching@dlr.de)
-- [Eric Breitbarth](mailto:Eric.Breitbarth@dlr.de)
+- [David Melching](mailto:David.Melching@dlr.de) ([ORCID 0000-0001-5111-6511](https://orcid.org/0000-0001-5111-6511))
+- [Eric Breitbarth](mailto:Eric.Breitbarth@dlr.de) ([ORCID 0000-0002-3479-9143](https://orcid.org/0000-0002-3479-9143))
 
 ## Acknowledgment for v2.1.0
 
-We thank Shaurya Attreya for sharing his independent analysis of the vertical
-displacement sign in reflected samples and the crack-tip mask alignment in
-CrackMNIST v2.0.0.
+We thank Shaurya Attreya ([ORCID 0009-0008-0407-3414](https://orcid.org/0009-0008-0407-3414))
+for sharing his independent analysis of the vertical displacement sign in
+reflected samples and the crack-tip mask alignment in CrackMNIST v2.0.0.
 
 ## Citation
 For the dataset, cite the DOI of the [specific version used](https://doi.org/10.5281/zenodo.15013127).
