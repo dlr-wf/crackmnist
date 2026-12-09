@@ -17,7 +17,9 @@ authors:
   given-names: "Eric"
   orcid: "https://orcid.org/0000-0002-3479-9143"
 title: "CrackMNIST - Annotated Digital Image Correlation Displacement Fields from Fatigue Crack Growth Experiments"
-version: 2.0.0
-doi: https://doi.org/10.5281/zenodo.18454958
-date-released: 2026-02-04
+version: 2.1.0
+identifiers:
+- type: doi
+  value: "10.5281/zenodo.15013127"
+  description: "Zenodo DOI for all versions of the CrackMNIST dataset."
 url: "https://github.com/dlr-wf/crackmnist"

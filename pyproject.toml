@@ -29,6 +29,9 @@ dependencies = [
 ]
 dynamic = ["version"]
 
+[tool.setuptools]
+packages = ["crackmnist"]
+
 [tool.setuptools.dynamic]
 version = {attr = "crackmnist.info.__version__"}
 
