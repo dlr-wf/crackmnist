@@ -194,6 +194,11 @@ Supervision and conceptualization by:
 - [David Melching](mailto:David.Melching@dlr.de)
 - [Eric Breitbarth](mailto:Eric.Breitbarth@dlr.de)
 
+## Acknowledgment for v2.1.0
+
+We thank Shaurya Attreya for sharing his independent analysis of the vertical
+displacement sign in reflected samples and the crack-tip mask alignment in
+CrackMNIST v2.0.0.
 
 ## Citation
 For the dataset, cite the DOI of the [specific version used](https://doi.org/10.5281/zenodo.15013127).

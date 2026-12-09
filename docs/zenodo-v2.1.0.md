@@ -16,12 +16,17 @@ The nine HDF5 files each contain two displacement channels (u_x and u_y, in mm),
 
 Please cite the DOI of the dataset version used. For results based on the original release, cite v2.0.0. For the experimental and annotation methods, cite the accompanying data descriptor. [CrackMNIST v2.0.0](https://doi.org/10.5281/zenodo.18454958), [Scientific Data article](https://doi.org/10.1038/s41597-026-07722-1)
 
+**Acknowledgment**
+
+We thank Shaurya Attreya for sharing his independent analysis of the vertical displacement sign in reflected samples and the crack-tip mask alignment in CrackMNIST v2.0.0.
+
 ## Release checklist
 
 1. Use **New version** on the [v2.0.0 record](https://zenodo.org/records/18454958). Set the version to `2.1.0` and use the new release date. Carry over the title, creators, resource type **Dataset**, open access, CC BY 4.0, and the software repository URL. [Zenodo versioning](https://help.zenodo.org/docs/deposit/manage-versions/)
 2. Upload the nine corrected HDF5 files, one for each combination of 28, 64 and 128 pixels with S, M and L. Import `experiments_metadata.json` from v2.0.0. Before publication, compare the ten file names and MD5 checksums in Zenodo with the `md5` entries in [`crackmnist/info.py`](../crackmnist/info.py).
 3. Paste the description above into **Description**. Add the Scientific Data article DOI `10.1038/s41597-026-07722-1` under **Related works** with relation **Is supplement to** and resource type **Journal article**. [Zenodo related-work relations](https://help.zenodo.org/guides/search/#relations-cv)
-4. Reserve the version-specific DOI in the draft. Once the files are publicly downloadable, set `ZENODO_RECORD_ID` in [`crackmnist/info.py`](../crackmnist/info.py) to the new record ID, update the version-specific DOI and release date in [`CITATION.cff`](../CITATION.cff), and update the [README download instructions](../README.md#installation). Verify a download with an empty cache before publishing the Python package. [Reserve a DOI on Zenodo](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/)
+4. Add Shaurya Attreya under **Contributors** with given name **Shaurya**, family name **Attreya**, role **Other**, and ORCID `0009-0008-0407-3414`. [Zenodo contributor metadata](https://help.zenodo.org/docs/deposit/describe-records/contributors/)
+5. Reserve the version-specific DOI in the draft. Once the files are publicly downloadable, set `ZENODO_RECORD_ID` in [`crackmnist/info.py`](../crackmnist/info.py) to the new record ID, update the version-specific DOI and release date in [`CITATION.cff`](../CITATION.cff), and update the [README download instructions](../README.md#installation). Verify a download with an empty cache before publishing the Python package. [Reserve a DOI on Zenodo](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/)
 
 After publication, add a short note to the v2.0.0 description with a link to the new version. Suggested text:
 
