@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools", "setuptools-scm"]
+requires = ["setuptools>=77", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -14,9 +14,10 @@ authors = [
 ]
 description = "CrackMNIST - Annotated Digital Image Correlation Displacement Fields from Fatigue Crack Growth Experiments"
 readme = "README.md"
-requires-python = "~=3.12"
+requires-python = ">=3.12,<4"
 keywords = ["MNIST", "Crack Tip Detection", "Fatigue", "Digital Image Correlation"]
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 classifiers = [
     "Programming Language :: Python :: 3",
 ]
@@ -28,6 +29,9 @@ dependencies = [
     "h5py~=3.15.1",
 ]
 dynamic = ["version"]
+
+[tool.setuptools]
+packages = ["crackmnist"]
 
 [tool.setuptools.dynamic]
 version = {attr = "crackmnist.info.__version__"}

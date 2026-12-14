@@ -1,6 +1,6 @@
 # CrackMNIST - Annotated Digital Image Correlation Displacement Fields from Fatigue Crack Growth Experiments
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18454958.svg)](https://doi.org/10.5281/zenodo.18454958)
-[![DOI](https://zenodo.org/badge/947320360.svg)](https://doi.org/10.5281/zenodo.15013922)
+[![Dataset v2.1.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011840.svg)](https://doi.org/10.5281/zenodo.25011840)
+[![Software DOI](https://zenodo.org/badge/947320360.svg)](https://doi.org/10.5281/zenodo.15013922)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Introduction
@@ -42,10 +42,27 @@ for efficient and rapid data evaluation.
     [https://doi.org/10.1038/s41598-024-63915-x](https://doi.org/10.1038/s41598-024-63915-x) 
 
 
+## Changes in v2.1.0
+
+- The vertical displacement component $u_y$ now changes sign when the rows
+  of the displacement field are reflected vertically.
+- The signed mode-II label $K_{II}$ now changes sign for vertically reflected
+  samples so that it describes the displayed field in its local crack frame.
+  $K_I$ and T-stress retain their fitted values.
+- Crack-tip masks now place the annotated tip at the nearest node of the
+  displacement interpolation grid for both reflected and unreflected samples.
+  A tip outside the window yields an empty mask.
+
+The same eight experiments, augmentation parameters and split assignments yield
+70,352 samples from 8,794 annotated measurement stages across the 13 crack sides.
+The released resolutions, split counts and HDF5 layout are the same as in v2.0.0.
+Use the version-specific DOI to reproduce results with the [v2.0.0 dataset](https://doi.org/10.5281/zenodo.18454958).
+
 ## Objective
-The objective of this project is to create a diverse, large-scale, and standardized dataset designed for the training 
-and evaluation of deep learning-based crack tip detection and stress intensity factor (SIF) prediction methods. 
-In addition to supporting research and practical applications, the dataset aims to serve an educational purpose by 
+
+The objective of this project is to create a diverse, large-scale, and standardized dataset designed for the training
+and evaluation of deep learning-based crack tip detection and stress intensity factor (SIF) prediction methods.
+In addition to supporting research and practical applications, the dataset aims to serve an educational purpose by
 providing a high-quality resource for students and researchers in the field of material science and mechanics.
 
 ### DIC data
@@ -80,17 +97,17 @@ from [3] (see Figure below).
 
 ![Crack tip annotation](./docs/crack_tip_correction_framework.png)
 
-The crack tip positions are stored as binary segmentation masks such that the labelled datasets
-can directly be used for training semantic segmentation models.
+Crack tip positions are stored as binary segmentation masks with background 0
+and tip pixels 255. In the interior of the window, the tip region spans
+1 × 1, 3 × 3, or 5 × 5 pixels at resolutions of 28, 64, or 128 pixels, respectively.
 
-### Stress Intensity Factors (SIFs)
-In addition to crack tip segmentation masks, the dataset includes corresponding stress intensity factors (SIFs) 
-for each sample. The SIFs consist of three components:
+### Fracture mechanics labels
+Each sample includes the following fracture mechanics parameters, in this order.
 - **K<sub>I</sub>**: Mode I stress intensity factor (opening mode)
 - **K<sub>II</sub>**: Mode II stress intensity factor (shear mode)  
 - **T**: T-stress (non-singular stress component)
 
-All SIF values are provided in units of MPa√m for K<sub>I</sub> and K<sub>II</sub>, and MPa for T-stress.
+The units are MPa√m for K<sub>I</sub> and K<sub>II</sub>, and MPa for T-stress.
 These values enable the dataset to be used for regression tasks, allowing neural networks to predict 
 fracture mechanics parameters directly from displacement fields.
 
@@ -116,8 +133,8 @@ The following figure shows examples of labelled data samples from the CrackMNIST
 
 ![CrackMNIST samples](./docs/crackmnist_samples.png)
 
-The inputs consist of the planar displacement fields ($u_x, u_y$), and the outputs are the binary 
-segmentation masks.
+The figure shows both planar displacement channels, their binary crack-tip
+masks, and the corresponding fracture parameters.
 
 ### Visualization of different pixel resolutions
 The figure below shows the y-displacement field of a DIC sample at different pixel resolutions.
@@ -129,11 +146,19 @@ The figure below shows the y-displacement field of a DIC sample at different pix
 
 ### Installation
 
-The package can be installed via pip:
+Install CrackMNIST 2.1.0 from the GitHub release.
+
 ```bash
-pip install crackmnist
+python -m pip install "crackmnist @ git+https://github.com/dlr-wf/crackmnist.git@2.1.0"
 ```
-Datasets are uploaded to Zenodo and are downloaded automatically upon usage.
+
+For PyPI, use `python -m pip install crackmnist==2.1.0` once that version is available.
+
+The loader downloads the v2.1.0 files from [Zenodo](https://doi.org/10.5281/zenodo.25011840)
+into `~/.crackmnist/2.1.0/` by default. To use local release files, place
+`experiments_metadata.json` and the desired `crackmnist_<pixels>_<size>.h5`
+in that directory or pass their directory as `download_path`. The loader
+checks those files against the release checksums.
 
 ### Getting started
 The datasets can be loaded using the implemented class CrackMNIST as follows
@@ -153,30 +178,37 @@ Available tasks:
 - `"crack_tip_segmentation"`: Binary segmentation masks for crack tip location (default)
 - `"SIF_regression"`: Stress intensity factors (K<sub>I</sub>, K<sub>II</sub>, T-stress) as regression targets
 
-The folder `examples` contains Jupyter notebooks:
-- `getting_started.ipynb`: Demonstrates the dataset structure and visualization of both crack tip masks and SIF values
-- `plot_samples.ipynb`: Additional examples for visualizing dataset samples
+The [getting-started notebook](examples/getting_started.ipynb) shows the
+dataset structure, displacement fields, crack-tip masks and fracture parameters.
 
 
 ## Contributors
 
 Code implementation and data annotation by:
-- Erik Schultheis
-- Ferdinand Dömling
-- David Melching
+- Erik Schultheis ([ORCID 0009-0007-4728-7124](https://orcid.org/0009-0007-4728-7124))
+- Ferdinand Dömling ([ORCID 0009-0000-9263-1421](https://orcid.org/0009-0000-9263-1421))
+- David Melching ([ORCID 0000-0001-5111-6511](https://orcid.org/0000-0001-5111-6511))
 
 Experiment conduction and DIC data acquisition by:
-- Florian Paysan
-- Ferdinand Dömling
+- Florian Paysan ([ORCID 0000-0001-5575-1002](https://orcid.org/0000-0001-5575-1002))
+- Ferdinand Dömling ([ORCID 0009-0000-9263-1421](https://orcid.org/0009-0000-9263-1421))
 - Eric Dietrich
 
 Supervision and conceptualization by:
-- [David Melching](mailto:David.Melching@dlr.de)
-- [Eric Breitbarth](mailto:Eric.Breitbarth@dlr.de)
+- [David Melching](mailto:David.Melching@dlr.de) ([ORCID 0000-0001-5111-6511](https://orcid.org/0000-0001-5111-6511))
+- [Eric Breitbarth](mailto:Eric.Breitbarth@dlr.de) ([ORCID 0000-0002-3479-9143](https://orcid.org/0000-0002-3479-9143))
 
+## Acknowledgment for v2.1.0
+
+We thank Shaurya Attreya ([ORCID 0009-0008-0407-3414](https://orcid.org/0009-0008-0407-3414))
+for sharing his independent analysis of the vertical displacement sign in
+reflected samples and the crack-tip mask alignment in CrackMNIST v2.0.0.
 
 ## Citation
-If you use the dataset or code in your research, please cite this GitHub repository:
+For this dataset release, cite the [v2.1.0 DOI](https://doi.org/10.5281/zenodo.25011840).
+For other releases, use the DOI listed for the [version used](https://doi.org/10.5281/zenodo.15013127).
+For the experimental and annotation methods, cite the [Scientific Data
+article](https://doi.org/10.1038/s41597-026-07722-1). Cite the Python package as follows.
 
 ```bibtex
 @misc{crackmnist,
@@ -185,7 +217,7 @@ If you use the dataset or code in your research, please cite this GitHub reposit
   journal={GitHub repository},
   howpublished={\url{https://www.github.com/dlr-wf/crackmnist}},
   year={2026},
-  note={Version 2.0.0}
+  note={Version 2.1.0}
 }
 ```
 

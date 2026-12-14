@@ -1,10 +1,22 @@
-import os
-import h5py
 import json
+import os
+from functools import lru_cache
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
+import h5py
 from torch.utils.data import Dataset
-from torchvision.datasets.utils import download_url
-from crackmnist.info import DEFAULT_ROOT, INFO, HOMEPAGE
+from torchvision.datasets.utils import check_integrity, download_url
+
+from crackmnist import info
+from crackmnist.info import DATASET_VERSION, DEFAULT_ROOT, INFO
+
+
+@lru_cache(maxsize=32)
+def _check_file(path, md5, file_stamp):
+    # The file stamp invalidates cached checks when a local file changes.
+    # Reuse the check when opening multiple splits or tasks of a large file.
+    return check_integrity(path, md5)
 
 
 class CrackMNIST(Dataset):
@@ -22,7 +34,7 @@ class CrackMNIST(Dataset):
         size: str = "S",
         pixels: int = 28,
         task: str = "crack_tip_segmentation",
-        download_path: str = DEFAULT_ROOT
+        download_path: str | os.PathLike = DEFAULT_ROOT,
     ):
         self.split = split
         self.transform = transform
@@ -41,12 +53,8 @@ class CrackMNIST(Dataset):
         ), f"Split {split} is not available, use one of {self.available_splits}!"
 
         self.download_path = download_path
+        self.filename = f"{self.flag}_{self.pixels}_{self.size}.h5"
         self.download()
-
-        if not os.path.exists(
-            os.path.join(self.download_path, f"{self.flag}_{self.pixels}_{self.size}.h5")
-        ):
-            raise RuntimeError("Dataset not found.")
 
         # Description
         if self.task == "crack_tip_segmentation":
@@ -61,7 +69,7 @@ class CrackMNIST(Dataset):
             )
 
         # Load data
-        hf = h5py.File(os.path.join(self.download_path, f"{self.flag}_{self.pixels}_{self.size}.h5"))
+        hf = h5py.File(Path(self.download_path) / self.filename, "r")
         self.images = hf[f"{self.split}_images"]
         self.exp_ids = hf[f"{self.split}_exp_ids"]
         self.exp_names = hf["experiments"].asstr()
@@ -73,56 +81,41 @@ class CrackMNIST(Dataset):
         self.augmentations = hf[f"{self.split}_augs"]
 
         # Load metadata for experiments
-        with open(os.path.join(self.download_path, "experiments_metadata.json"), "r") as f:
+        with (Path(self.download_path) / "experiments_metadata.json").open(encoding="utf-8") as f:
             self.metadata = json.load(f)
 
-
     def download(self):
-        if not os.path.exists(os.path.join(self.download_path, "experiments_metadata.json")):
-            try:
-                download_url(
-                    url=self.info["metadata_url"],
-                    root=self.download_path,
-                    filename="experiments_metadata.json",
-                    md5=self.info["MD5_metadata"],
-                )
-            except Exception as e:
-                raise RuntimeError(
-                    f"""
-                    Automatic download of metadata failed! Please download experiments_metadata.json manually.
-                    1. [Optional] Check your network connection: 
-                        Go to {HOMEPAGE} and find the Zenodo repository
-                    2. Download the metadata file from the Zenodo repository or its Zenodo data link: 
-                        {self.info["metadata_url"]}
-                    3. [Optional] Verify the MD5: 
-                        {self.info["MD5_metadata"]}
-                    4. Put the metadata file under your CrackMNIST root folder: 
-                        {self.download_path}
-                    """
-                ) from e
+        self._ensure_file("experiments_metadata.json")
+        self._ensure_file(self.filename)
 
-        if not os.path.exists(os.path.join(self.download_path, f"{self.flag}_{self.pixels}_{self.size}.h5")):
-            try:
-                download_url(
-                    url=self.info[f"url_{self.pixels}_{self.size}"],
-                    root=self.download_path,
-                    filename=f"{self.flag}_{self.pixels}_{self.size}.h5",
-                    md5=self.info[f"MD5_{self.pixels}_{self.size}"],
-                )
-            except Exception as e:
+    def _ensure_file(self, filename):
+        path = (Path(self.download_path) / filename).absolute()
+        md5 = self.info["md5"][filename]
+        try:
+            stat = path.stat()
+        except FileNotFoundError:
+            pass
+        else:
+            file_stamp = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+            if not _check_file(path, md5, file_stamp):
                 raise RuntimeError(
-                    f"""
-                    Automatic download failed! Please download {self.flag}_{self.pixels}_{self.size}.h5 manually.
-                    1. [Optional] Check your network connection: 
-                        Go to {HOMEPAGE} and find the Zenodo repository
-                    2. Download the h5-file from the Zenodo repository or its Zenodo data link: 
-                        {self.info[f"url_{self.pixels}_{self.size}"]}
-                    3. [Optional] Verify the MD5: 
-                        {self.info[f"MD5_{self.pixels}_{self.size}"]}
-                    4. Put the h5-file under your CrackMNIST root folder: 
-                        {self.download_path}
-                    """
-                ) from e
+                    f"{path} does not match the CrackMNIST {DATASET_VERSION} checksum ({md5}). "
+                    f"Use a separate download_path or replace the file with the {DATASET_VERSION} release file."
+                )
+            return
+
+        url = f"https://zenodo.org/records/{info.ZENODO_RECORD_ID}/files/{filename}?download=1"
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with TemporaryDirectory(dir=path.parent) as temp_dir:
+                download_url(url, temp_dir, filename=filename, md5=md5)
+                os.replace(Path(temp_dir) / filename, path)
+        except (OSError, RuntimeError) as e:
+            raise RuntimeError(
+                f"Could not download {filename} from {url}. "
+                f"Place a local copy of the CrackMNIST {DATASET_VERSION} file in {path.parent} "
+                f"or set download_path to the directory containing it. Expected MD5: {md5}."
+            ) from e
 
     def __len__(self):
         return self.images.shape[0]
