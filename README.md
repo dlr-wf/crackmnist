@@ -146,15 +146,19 @@ The figure below shows the y-displacement field of a DIC sample at different pix
 
 ### Installation
 
-The package can be installed via pip:
+Install CrackMNIST 2.1.0 from the GitHub release.
+
 ```bash
-pip install crackmnist
+python -m pip install "crackmnist @ git+https://github.com/dlr-wf/crackmnist.git@2.1.0"
 ```
-The v2.1.0 loader uses `~/.crackmnist/2.1.0/` by default and will download the
-files automatically once the [Zenodo record](https://doi.org/10.5281/zenodo.25011840)
-is public. To use the release files locally, place `experiments_metadata.json`
-and the desired `crackmnist_<pixels>_<size>.h5` in that directory or pass their
-directory as `download_path`. The loader checks those files against the release checksums.
+
+For PyPI, use `python -m pip install crackmnist==2.1.0` once that version is available.
+
+The loader downloads the v2.1.0 files from [Zenodo](https://doi.org/10.5281/zenodo.25011840)
+into `~/.crackmnist/2.1.0/` by default. To use local release files, place
+`experiments_metadata.json` and the desired `crackmnist_<pixels>_<size>.h5`
+in that directory or pass their directory as `download_path`. The loader
+checks those files against the release checksums.
 
 ### Getting started
 The datasets can be loaded using the implemented class CrackMNIST as follows
